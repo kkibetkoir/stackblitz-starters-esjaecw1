@@ -1,0 +1,24 @@
+{
+  "name": "flutterwave-complete-api",
+  "private": true,
+  "description": "Complete Flutterwave v4 API integration with documentation and sandbox",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "axios": "^1.19.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^4.18.2",
+    "express-ejs-layouts": "^2.5.1",
+    "flutterwave-node-v4": "^0.2.1",
+    "uuid": "^14.0.1",
+    "ws": "^8.21.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

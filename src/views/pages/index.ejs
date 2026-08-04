@@ -1,0 +1,172 @@
+<div class="docs-container">
+  <div class="docs-sidebar">
+    <div class="sidebar-sticky">
+      <h4>API Overview</h4>
+      <ul class="sidebar-nav">
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#authentication">Authentication</a></li>
+        <li><a href="#available-apis">Available APIs</a></li>
+        <li><a href="#error-handling">Error Handling</a></li>
+        <li><a href="#webhooks">Webhooks</a></li>
+      </ul>
+      
+      <h4>Quick Links</h4>
+      <ul class="sidebar-nav">
+        <li><a href="/endpoints/payments">Payments</a></li>
+        <li><a href="/endpoints/transactions">Transactions</a></li>
+        <li><a href="/endpoints/virtual-cards">Virtual Cards</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="docs-content">
+    <h1>Flutterwave API Documentation</h1>
+    <p class="docs-lead">Complete payment integration with all Flutterwave v4 APIs</p>
+
+    <!-- Introduction -->
+    <div id="introduction" class="endpoint-section">
+      <h2>Introduction</h2>
+      <div class="endpoint-description">
+        <p>This API provides comprehensive access to all Flutterwave v4 payment services including:</p>
+        <ul style="margin-top: 12px; padding-left: 20px; color: var(--text-secondary);">
+          <li>💳 <strong>Card Payments</strong> — Process Visa, Mastercard, and American Express</li>
+          <li>📱 <strong>Mobile Money</strong> — M-Pesa, Airtel, MTN, and more</li>
+          <li>🏦 <strong>Bank Transfers</strong> — Virtual accounts for collections</li>
+          <li>💸 <strong>Transfers</strong> — Send money to banks, wallets, and mobile money</li>
+          <li>💳 <strong>Virtual Cards</strong> — Create and manage virtual cards</li>
+          <li>📊 <strong>Transactions</strong> — Verify, refund, and track payments</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Getting Started -->
+    <div id="getting-started" class="endpoint-section">
+      <h2>Getting Started</h2>
+      <div class="endpoint-description">
+        <p><strong>Base URL:</strong> <code style="color: var(--primary);"><%= apiBaseUrl %></code></p>
+        <br>
+        <p><strong>Installation:</strong></p>
+        <div class="code-example" style="margin-top: 8px;">
+          <div class="code-block">
+            <pre><code>npm install flutterwave-node-v4</code></pre>
+          </div>
+        </div>
+        <br>
+        <p><strong>Environment Variables:</strong></p>
+        <div class="code-example" style="margin-top: 8px;">
+          <div class="code-block">
+            <pre><code>FLW_CLIENT_ID=your_client_id
+FLW_CLIENT_SECRET=your_client_secret
+FLW_ENCRYPTION_KEY=your_encryption_key
+FLW_ENVIRONMENT=sandbox</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authentication -->
+    <div id="authentication" class="endpoint-section">
+      <h2>Authentication</h2>
+      <div class="endpoint-description">
+        <p>The API uses OAuth 2.0 client credentials flow. All requests are automatically authenticated using your Client ID and Client Secret.</p>
+        <br>
+        <p><strong>Headers:</strong></p>
+        <div class="code-example" style="margin-top: 8px;">
+          <div class="code-block">
+            <pre><code>{
+  "Authorization": "Bearer your_access_token",
+  "Content-Type": "application/json"
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Available APIs -->
+    <div id="available-apis" class="endpoint-section">
+      <h2>Available APIs</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>🏦 Banks</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">List banks, branches, resolve accounts</p>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>💳 Charges</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Create and manage payment charges</p>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>📊 Transactions</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Verify, refund, and track payments</p>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>💸 Transfers</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Send money to banks, wallets, mobile money</p>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>💳 Virtual Cards</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Create, fund, and manage virtual cards</p>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>👥 Customers</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Create and manage customer records</p>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>📱 Mobile Networks</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Get mobile money network information</p>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+          <strong>💼 Wallets</strong>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Check balances and manage wallet operations</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Handling -->
+    <div id="error-handling" class="endpoint-section">
+      <h2>Error Handling</h2>
+      <div class="endpoint-description">
+        <p>All API endpoints return consistent error responses with appropriate HTTP status codes:</p>
+        <br>
+        <div class="code-example" style="margin-top: 8px;">
+          <div class="code-block">
+            <pre><code>{
+  "success": false,
+  "message": "Error description",
+  "error": "Detailed error message (development only)"
+}</code></pre>
+          </div>
+        </div>
+        <br>
+        <p><strong>Common HTTP Status Codes:</strong></p>
+        <ul style="padding-left: 20px; color: var(--text-secondary);">
+          <li><strong>400</strong> — Bad Request (invalid parameters)</li>
+          <li><strong>401</strong> — Unauthorized (invalid credentials)</li>
+          <li><strong>403</strong> — Forbidden (insufficient permissions)</li>
+          <li><strong>404</strong> — Not Found</li>
+          <li><strong>500</strong> — Internal Server Error</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Webhooks -->
+    <div id="webhooks" class="endpoint-section">
+      <h2>Webhooks</h2>
+      <div class="endpoint-description">
+        <p>Flutterwave sends webhook events to your server for payment status updates.</p>
+        <br>
+        <p><strong>Webhook Endpoint:</strong> <code style="color: var(--primary);"><%= apiBaseUrl %>/api/flow/webhook/flutterwave</code></p>
+        <br>
+        <p><strong>Security:</strong> Always validate webhook signatures using your secret hash.</p>
+        <div class="code-example" style="margin-top: 8px;">
+          <div class="code-block">
+            <pre><code>const validator = new WebhookValidator(process.env.WEBHOOK_SECRET_HASH);
+if (!validator.validate(rawBody, signature)) {
+  return res.sendStatus(401);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
